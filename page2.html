@@ -3,123 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Системы счисления // Александр Охапкин (8 «А»)</title>
+    <title>Системы счисления — Александр Охапкин, 8 «А»</title>
     <style>
-        :root {
-            --bg: #0b0f19;
-            --card: rgba(20, 27, 45, 0.75);
-            --border: rgba(56, 189, 248, 0.2);
-            --accent: #38bdf8;
-            --accent-2: #818cf8;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top left, #1e1b4b, var(--bg) 60%);
-            color: var(--text);
-            min-height: 100vh;
-            line-height: 1.6;
-            padding: 30px 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
         }
-        .container { max-width: 860px; margin: 0 auto; }
-        nav {
-            display: flex;
-            gap: 12px;
-            background: var(--card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            padding: 12px 18px;
-            border-radius: 14px;
-            margin-bottom: 28px;
+        .wrapper {
+            max-width: 780px;
+            margin: 0 auto;
         }
-        nav a {
-            color: var(--muted);
+        header {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        header a {
+            color: #4da6ff;
             text-decoration: none;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: 0.25s;
+            margin-right: 20px;
+            font-weight: bold;
         }
-        nav a:hover, nav a.active {
-            color: #fff;
-            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+        header a:hover {
+            text-decoration: underline;
         }
-        .card {
-            background: var(--card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        header a.current {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        main {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 25px;
         }
         h1 {
-            font-size: 2rem;
-            margin-bottom: 14px;
-            background: linear-gradient(90deg, #fff, var(--accent-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            margin-top: 0;
+            color: #ffffff;
+            font-size: 24px;
         }
-        p { color: var(--muted); margin-bottom: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
-        .item {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            transition: 0.25s;
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
         }
-        .item:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .item h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.15rem; }
-        .item p { font-size: 0.95rem; margin: 0; }
-        code { background: rgba(56,189,248,0.15); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
-        .nav-bottom { display: flex; justify-content: space-between; margin-top: 28px; }
-        .nav-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
-        .nav-bottom a:hover { text-decoration: underline; }
+        th, td {
+            border: 1px solid #444;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #262626;
+            color: #ffffff;
+        }
+        code {
+            background-color: #2a2a2a;
+            padding: 2px 5px;
+            font-family: Consolas, monospace;
+            color: #79c0ff;
+        }
+        .bottom-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .bottom-links a {
+            color: #4da6ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .bottom-links a:hover {
+            text-decoration: underline;
+        }
         footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888888;
             text-align: center;
-            margin-top: 24px;
-            font-size: 0.9rem;
-            color: var(--muted);
         }
-        footer span { color: var(--accent); font-weight: 600; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav>
-            <a href="index.html">01. Главная</a>
-            <a href="page2.html" class="active">02. Системы счисления</a>
-            <a href="page3.html">03. Программирование</a>
-        </nav>
+    <div class="wrapper">
+        <header>
+            <a href="index.html">Главная</a>
+            <a href="page2.html" class="current">Системы счисления</a>
+            <a href="page3.html">Программирование</a>
+        </header>
 
-        <div class="card">
+        <main>
             <h1>Системы счисления</h1>
-            <p>В повседневной жизни мы используем десятичную систему (0–9), но транзисторы внутри процессора работают только с двумя состояниями: есть сигнал (<code>1</code>) или нет сигнала (<code>0</code>).</p>
+            <p>Обычно люди считают в десятичной системе (цифры от 0 до 9), но процессор компьютера понимает только два состояния: есть сигнал (<code>1</code>) или нет сигнала (<code>0</code>).</p>
 
-            <div class="grid">
-                <div class="item">
-                    <h3>Двоичная (Base 2)</h3>
-                    <p>Алфавит: <code>0, 1</code>. Базовый язык железа. Например, число <code>10</code> в двоичной системе равно <code>1010₂</code>.</p>
-                </div>
-                <div class="item">
-                    <h3>Восьмеричная (Base 8)</h3>
-                    <p>Алфавит: <code>0–7</code>. Удобна для компактной упаковки двоичных триад и прав доступа в Linux (например, <code>chmod 755</code>).</p>
-                </div>
-                <div class="item">
-                    <h3>Шестнадцатеричная (Base 16)</h3>
-                    <p>Алфавит: <code>0–9, A–F</code>. Используется в HEX-цветах в вебе (<code>#38BDF8</code>) и для записи адресов памяти.</p>
-                </div>
-            </div>
+            <table>
+                <tr>
+                    <th>Система</th>
+                    <th>Цифры (алфавит)</th>
+                    <th>Где используется</th>
+                </tr>
+                <tr>
+                    <td>Двоичная</td>
+                    <td><code>0, 1</code></td>
+                    <td>Вся работа процессора и хранение данных в памяти</td>
+                </tr>
+                <tr>
+                    <td>Восьмеричная</td>
+                    <td><code>0–7</code></td>
+                    <td>Короткая запись двоичного кода, права доступа в Linux (например, <code>755</code>)</td>
+                </tr>
+                <tr>
+                    <td>Шестнадцатеричная</td>
+                    <td><code>0–9, A–F</code></td>
+                    <td>Цвета на сайтах (например, <code>#4DA6FF</code>) и адреса памяти</td>
+                </tr>
+            </table>
 
-            <div class="nav-bottom">
+            <div class="bottom-links">
                 <a href="index.html">← На главную</a>
-                <a href="page3.html">К программированию →</a>
+                <a href="page3.html">Дальше: Программирование →</a>
             </div>
-        </div>
+        </main>
 
-        <footer>Выполнил: <span>Александр Охапкин</span>, ученик 8 «А» класса</footer>
+        <footer>
+            Сделал Александр Охапкин, 8 «А» класс
+        </footer>
     </div>
 </body>
 </html>
