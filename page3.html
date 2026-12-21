@@ -3,150 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Программирование // Александр Охапкин (8 «А»)</title>
+    <title>Программирование — Александр Охапкин, 8 «А»</title>
     <style>
-        :root {
-            --bg: #0b0f19;
-            --card: rgba(20, 27, 45, 0.75);
-            --border: rgba(56, 189, 248, 0.2);
-            --accent: #38bdf8;
-            --accent-2: #818cf8;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at bottom right, #1e1b4b, var(--bg) 60%);
-            color: var(--text);
-            min-height: 100vh;
-            line-height: 1.6;
-            padding: 30px 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
         }
-        .container { max-width: 860px; margin: 0 auto; }
-        nav {
-            display: flex;
-            gap: 12px;
-            background: var(--card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            padding: 12px 18px;
-            border-radius: 14px;
-            margin-bottom: 28px;
+        .wrapper {
+            max-width: 780px;
+            margin: 0 auto;
         }
-        nav a {
-            color: var(--muted);
+        header {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        header a {
+            color: #4da6ff;
             text-decoration: none;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: 0.25s;
+            margin-right: 20px;
+            font-weight: bold;
         }
-        nav a:hover, nav a.active {
-            color: #fff;
-            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+        header a:hover {
+            text-decoration: underline;
         }
-        .card {
-            background: var(--card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        header a.current {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        main {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 25px;
         }
         h1 {
-            font-size: 2rem;
-            margin-bottom: 14px;
-            background: linear-gradient(90deg, #fff, var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            margin-top: 0;
+            color: #ffffff;
+            font-size: 24px;
         }
-        p { color: var(--muted); margin-bottom: 18px; }
-        .terminal {
-            background: #060911;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            overflow: hidden;
-            margin: 20px 0;
-        }
-        .terminal-header {
-            background: #111827;
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #1e293b;
-            font-size: 13px;
-            color: var(--muted);
-            font-family: monospace;
-        }
-        .dot { width: 11px; height: 11px; border-radius: 50%; }
-        .red { background: #ef4444; }
-        .yellow { background: #f59e0b; }
-        .green { background: #10b981; }
         pre {
-            padding: 20px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 15px;
-            color: #e2e8f0;
+            background-color: #161616;
+            border: 1px solid #383838;
+            padding: 15px;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 14px;
+            color: #d4d4d4;
             overflow-x: auto;
         }
-        .kw { color: #c084fc; }
-        .fn { color: #38bdf8; }
-        .str { color: #4ade80; }
-        .num { color: #fb923c; }
-        .cm { color: #64748b; }
-        .nav-bottom { display: flex; justify-content: space-between; margin-top: 24px; }
-        .nav-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
-        .nav-bottom a:hover { text-decoration: underline; }
-        footer {
-            text-align: center;
-            margin-top: 24px;
-            font-size: 0.9rem;
-            color: var(--muted);
+        .bottom-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
         }
-        footer span { color: var(--accent); font-weight: 600; }
+        .bottom-links a {
+            color: #4da6ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .bottom-links a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888888;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav>
-            <a href="index.html">01. Главная</a>
-            <a href="page2.html">02. Системы счисления</a>
-            <a href="page3.html" class="active">03. Программирование</a>
-        </nav>
+    <div class="wrapper">
+        <header>
+            <a href="index.html">Главная</a>
+            <a href="page2.html">Системы счисления</a>
+            <a href="page3.html" class="current">Программирование</a>
+        </header>
 
-        <div class="card">
-            <h1>Алгоритмы и код</h1>
-            <p>Любая программа строится на трёх базовых конструкциях: линейное выполнение, ветвление (<code>if / else</code>) и циклы (<code>for / while</code>).</p>
+        <main>
+            <h1>Алгоритмы и программирование</h1>
+            <p>Алгоритм — это понятная последовательность команд, которая приводит к решению задачи. В Python для этого используются условия и циклы.</p>
+            <p>Пример программы, которая переводит обычное число в двоичную систему счисления:</p>
 
-            <div class="terminal">
-                <div class="terminal-header">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                    <span style="margin-left: 8px;">main.py — Python 3</span>
-                </div>
-                <pre><span class="cm"># Перевод числа в двоичную систему через цикл</span>
-<span class="kw">def</span> <span class="fn">to_binary</span>(n):
-    <span class="kw">if</span> n == <span class="num">0</span>:
-        <span class="kw">return</span> <span class="str">"0"</span>
-    bits = <span class="str">""</span>
-    <span class="kw">while</span> n > <span class="num">0</span>:
-        bits = <span class="fn">str</span>(n % <span class="num">2</span>) + bits
-        n //= <span class="num">2</span>
-    <span class="kw">return</span> bits
+            <pre>n = int(input("Введите число: "))
+res = ""
 
-<span class="fn">print</span>(<span class="str">"42 в двоичной:"</span>, <span class="fn">to_binary</span>(<span class="num">42</span>)) <span class="cm"># Выведет: 101010</span></pre>
-            </div>
+while n > 0:
+    res = str(n % 2) + res
+    n = n // 2
 
-            <div class="nav-bottom">
+print("В двоичной системе:", res)</pre>
+
+            <div class="bottom-links">
                 <a href="page2.html">← Системы счисления</a>
-                <a href="index.html">На главную ↺</a>
+                <a href="index.html">На главную</a>
             </div>
-        </div>
+        </main>
 
-        <footer>Выполнил: <span>Александр Охапкин</span>, ученик 8 «А» класса</footer>
+        <footer>
+            Сделал Александр Охапкин, 8 «А» класс
+        </footer>
     </div>
 </body>
 </html>
